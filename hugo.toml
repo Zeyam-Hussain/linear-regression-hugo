@@ -1,0 +1,25 @@
+baseURL = "https://zeyam-hussain.github.io/linear-regression-hugo/"
+title = "Linear Regression"
+theme = "lr-slides"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  author = "Zeyam Hussain"
+  subtitle = "From least squares to gradient descent"
+  institution = "National University of Computer and Emerging Sciences"
+  campus = "NUCES-FAST, Peshawar"
+  term = "Fall 2026"
+  description = "Lecture notes and slides on Linear Regression: simple and multiple regression, residuals, R², the normal equation, and stochastic, batch and mini-batch gradient descent."
+
+[menus]
+  [[menus.main]]
+    name = "Chapters"
+    url = "/chapters/"
+    weight = 1
+  [[menus.main]]
+    name = "Present"
+    url = "/present/"
+    weight = 2
+
+[markup.goldmark.renderer]
+  unsafe = true

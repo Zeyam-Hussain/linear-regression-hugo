@@ -1,0 +1,18 @@
+{{- $n := int (.Get 0) -}}
+{{- range hugo.Data.slides.slides -}}{{- if eq .n $n -}}
+<figure class="slide" id="slide-{{ .n }}" data-n="{{ .n }}">
+  <button class="slide-open" type="button" aria-label="View slide {{ .n }} full screen">
+    <img src="{{ .image | relURL }}" width="{{ .w }}" height="{{ .h }}" loading="lazy" decoding="async" alt="Slide {{ .n }}{{ with .title }}: {{ . }}{{ end }}">
+  </button>
+  <figcaption><span class="num">{{ printf "%02d" .n }}</span>{{ with .title }}<span class="t">{{ . }}</span>{{ end }}</figcaption>
+  {{- if .blocks }}
+  <details class="slide-text"><summary>Slide text</summary>
+    {{- range .blocks }}
+      {{- if eq .type "table" }}
+      <div class="tbl"><table>{{ range $i, $r := .content }}<tr>{{ range $r }}<{{ if eq $i 0 }}th{{ else }}td{{ end }}>{{ . | safeHTML }}</{{ if eq $i 0 }}th{{ else }}td{{ end }}>{{ end }}</tr>{{ end }}</table></div>
+      {{- else }}{{ range .content }}<p>{{ . }}</p>{{ end }}{{ end }}
+    {{- end }}
+  </details>
+  {{- end }}
+</figure>
+{{- end -}}{{- end -}}

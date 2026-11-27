@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ $chapters := (where site.RegularPages "Section" "chapters").ByWeight }}
+<div class="wrap chapter-layout">
+  <aside class="toc" aria-label="Chapters">
+    <p class="toc-h">Chapters</p>
+    <ol>{{ $cur := . }}{{ range $chapters }}<li{{ if eq .RelPermalink $cur.RelPermalink }} class="active"{{ end }}><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ol>
+  </aside>
+  <article>
+    <header class="page-head">
+      <p class="eyebrow">Chapter {{ .Weight }} of {{ len $chapters }} · Slides {{ .Params.first }}–{{ .Params.last }}</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+      <p class="byline small"><span class="by">By</span> {{ .Params.author | default site.Params.author }}</p>
+      <a class="btn small" href="{{ "present/" | relURL }}#{{ .Params.first }}">▶ Present from here</a>
+    </header>
+    <div class="slides">{{ .Content }}</div>
+    <nav class="pager" aria-label="Chapter navigation">
+      {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}"><span>← Previous</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><span>Next →</span>{{ .Title }}</a>{{ end }}
+    </nav>
+  </article>
+</div>
+{{ partial "lightbox.html" . }}
+{{ end }}

@@ -1,0 +1,34 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.Params.term }} · Machine Learning</p>
+    <h1>{{ site.Title }}</h1>
+    <p class="lede">{{ site.Params.subtitle }}</p>
+    <p class="byline"><span class="by">Presented by</span> <strong>{{ site.Params.author }}</strong></p>
+    <p class="inst">{{ site.Params.institution }}<br>{{ site.Params.campus }}</p>
+    <div class="cta">
+      <a class="btn primary" href="{{ "present/" | relURL }}">▶ Start presentation</a>
+      <a class="btn" href="{{ "chapters/" | relURL }}">Browse chapters</a>
+    </div>
+    <svg class="hero-fig" viewBox="0 0 320 200" role="img" aria-label="Scatter points with a best-fit line and residuals">
+      <line x1="20" y1="170" x2="300" y2="40" class="fit"/>
+      <g class="res"><line x1="60" y1="150" x2="60" y2="152"/><line x1="110" y1="118" x2="110" y2="129"/><line x1="165" y1="112" x2="165" y2="103"/><line x1="220" y1="62" x2="220" y2="77"/><line x1="270" y1="48" x2="270" y2="53"/></g>
+      <circle cx="60" cy="150" r="5" fill="var(--c1)"/><circle cx="110" cy="118" r="5" fill="var(--c2)"/><circle cx="165" cy="112" r="5" fill="var(--c3)"/><circle cx="220" cy="62" r="5" fill="var(--c4)"/><circle cx="270" cy="48" r="5" fill="var(--c5)"/>
+    </svg>
+  </div>
+</section>
+<section class="wrap block">
+  <h2>Outline</h2>
+  <ol class="outline">
+    <li>Introduction to Linear Regression</li><li>Simple vs Multiple Linear Regression</li>
+    <li>Methodology: Data and Features</li><li>Visualizing Model Performance (Actual vs Predicted)</li>
+    <li>Analyzing the Error / Residuals (Gaps)</li><li>Feature Importance</li>
+    <li>Evaluation Metrics (MSE, Coefficient of Determination R²)</li><li>Gradient Descent based Linear Regression</li>
+    <li>Stochastic, Batch and Mini-batch Gradient Descent</li>
+  </ol>
+</section>
+<section class="wrap block">
+  <h2>Chapters</h2>
+  {{ partial "chapter-grid.html" . }}
+</section>
+{{ end }}

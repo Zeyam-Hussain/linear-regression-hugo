@@ -1,0 +1,6 @@
+name = "LR Slides"
+license = "MIT"
+description = "A dark, slide-friendly Hugo theme for lecture decks: chapter pages, slide cards and a keyboard-driven presenter."
+min_version = "0.123.0"
+[author]
+  name = "Zeyam Hussain"

@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ "/" | relURL }}"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>{{ site.Title }}</a>
+    <nav aria-label="Main">
+      {{ range site.Menus.main }}<a href="{{ .URL | relURL }}">{{ .Name }}</a>{{ end }}
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light / dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </nav>
+  </div>
+  <div class="rainbow" aria-hidden="true"></div>
+</header>

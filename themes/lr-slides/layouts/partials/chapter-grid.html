@@ -1,0 +1,10 @@
+<div class="grid">
+{{ range (where site.RegularPages "Section" "chapters").ByWeight }}
+  <a class="card" href="{{ .RelPermalink }}" style="--accent: var(--c{{ add 1 (mod (sub .Weight 1) 5) }})">
+    <span class="idx">{{ printf "%02d" .Weight }}</span>
+    <h3>{{ .Title }}</h3>
+    <p>{{ .Description }}</p>
+    <span class="meta">Slides {{ .Params.first }}–{{ .Params.last }}</span>
+  </a>
+{{ end }}
+</div>

@@ -1,0 +1,4 @@
+{{ define "main" }}
+<section class="wrap page-head"><p class="eyebrow">{{ site.Params.author }}</p><h1>{{ .Title }}</h1><p class="lede">{{ site.Params.subtitle }}</p></section>
+<section class="wrap block">{{ partial "chapter-grid.html" . }}</section>
+{{ end }}

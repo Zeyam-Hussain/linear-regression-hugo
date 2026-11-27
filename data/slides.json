@@ -1,0 +1,2913 @@
+{
+ "author": "Zeyam Hussain",
+ "slides": [
+  {
+   "n": 1,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression",
+      "Zeyam Hussain",
+      "National University of Computer and Emerging Sciences",
+      "NUCES-FAST, Peshawar",
+      "Fall 2026"
+     ]
+    }
+   ],
+   "image": "slides/001.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 2,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Outlines",
+      "Introduction to Linear Regression",
+      "Simple vs Multiple Linear Regression",
+      "Methodology: Data and Features",
+      "Visualizing Model performance (Actual vs Predicted)",
+      "Analyzing the error/residuals (Gaps)",
+      "Feature importance",
+      "Evaluation Metrics (MSE, Coefficient of determination: R2)",
+      "Gradient Descent based Linear Regression",
+      "Stochastic, Batch and mini-batch Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/002.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 3,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "LR is a supervised learning method",
+      "Used to predict a continuous numeric value",
+      "Output is predicted from one or more one input features",
+      "LR assumes an approximate linear relationship between input features and output"
+     ]
+    }
+   ],
+   "image": "slides/003.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 4,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    }
+   ],
+   "image": "slides/004.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 5,
+   "title": "Linear Regression: Example",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "- Dataset study_hours and gpa obtained by BS-CS 4th semester students."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Example"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "Study_hours",
+       "gpa"
+      ],
+      [
+       "4.5",
+       "2.0"
+      ],
+      [
+       "5.5",
+       "2.3"
+      ],
+      [
+       "7.5",
+       "3.1"
+      ],
+      [
+       "9.0",
+       "3.4"
+      ],
+      [
+       "10.0",
+       "3.7"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Input feature (just one)",
+      "X = study_hours",
+      "Output/target",
+      "Y = gpa"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "From the given data it can be seen that there is a linear relation b/w study_hours and gpa. In other words a positive relation exists between x and y.",
+      "For a certain gpa value, there must always be some value for study_ hours."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "study_hours is independent variable",
+      "gpa is a dependent variable"
+     ]
+    }
+   ],
+   "image": "slides/005.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 6,
+   "title": "Linear Regression: Example",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "- Dataset study_hours and gpa obtained by BS-CS 4th semester students."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Example"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "Study_hours",
+       "gpa"
+      ],
+      [
+       "4.5",
+       "2.0"
+      ],
+      [
+       "5.5",
+       "2.3"
+      ],
+      [
+       "7.5",
+       "3.1"
+      ],
+      [
+       "9.0",
+       "3.4"
+      ],
+      [
+       "10.0",
+       "3.7"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "In order to find the approximate relation between x and y. We should some how need to find the slope a.k.a ‘rate of return’ in this case.",
+      "Here the slope would mean how much gpa you get back for every hour you ‘invest’ in studying.",
+      "Assume that some how we find the slope to be equal to 0.3.",
+      "It means for every 1 additional hour of study, the gpa is predicted to go up by 0.3 points"
+     ]
+    }
+   ],
+   "image": "slides/006.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 7,
+   "title": "Linear Regression: Example",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Example"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "- A steep slope means studying is very effective; a small increase in hours leads to a big jump in GPA.",
+      "- A flat slope means studying doesn't change the GPA much.",
+      "- A negative slope (though unlikely here) would mean the more you study, the lower your grade gets!"
+     ]
+    }
+   ],
+   "image": "slides/007.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 8,
+   "title": "Linear Regression: Example",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Example"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The intercept here?",
+      "What is the gpa for 0 study hours. Lets call it “luck”.",
+      "This is the base line gpa.",
+      "If we follow the trend backward to 0 study hours, the intercept (y-intercept) be something 0.5 (precisely between 0.5 and 1.0).",
+      "This value is theoretical, a line representing what happens at extreme ends."
+     ]
+    }
+   ],
+   "image": "slides/008.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 9,
+   "title": "Linear Regression: Example",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Example"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The intercept here?",
+      "What is the gpa for 0 study hours. Lets call it “luck”.",
+      "This is the base line gpa.",
+      "If we follow the trend backward to 0 study hours, the intercept (y-intercept) be something 0.5 (precisely between 0.5 and 1.0).",
+      "This value is theoretical, a line representing what happens at extreme ends."
+     ]
+    }
+   ],
+   "image": "slides/009.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 10,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "x (Hours)",
+       "y (GPA)",
+       "x2",
+       "xy"
+      ],
+      [
+       "4.5",
+       "2.0",
+       "20.25",
+       "9.0"
+      ],
+      [
+       "5.5",
+       "2.3",
+       "30.25",
+       "12.65"
+      ],
+      [
+       "7.5",
+       "3.1",
+       "56.25",
+       "23.25"
+      ],
+      [
+       "9.0",
+       "3.4",
+       "81.0",
+       "30.6"
+      ],
+      [
+       "10.0",
+       "3.7",
+       "100.0",
+       "37.0"
+      ],
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "image": "slides/010.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 11,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "x (Hours)",
+       "y (GPA)",
+       "x2",
+       "xy"
+      ],
+      [
+       "4.5",
+       "2.0",
+       "20.25",
+       "9.0"
+      ],
+      [
+       "5.5",
+       "2.3",
+       "30.25",
+       "12.65"
+      ],
+      [
+       "7.5",
+       "3.1",
+       "56.25",
+       "23.25"
+      ],
+      [
+       "9.0",
+       "3.4",
+       "81.0",
+       "30.6"
+      ],
+      [
+       "10.0",
+       "3.7",
+       "100.0",
+       "37.0"
+      ],
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Calculating the slope (m)"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "For every 1 hour you study, your GPA is expected to increase by about 0.31 points."
+     ]
+    }
+   ],
+   "image": "slides/011.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 12,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "x (Hours)",
+       "y (GPA)",
+       "x2",
+       "xy"
+      ],
+      [
+       "4.5",
+       "2.0",
+       "20.25",
+       "9.0"
+      ],
+      [
+       "5.5",
+       "2.3",
+       "30.25",
+       "12.65"
+      ],
+      [
+       "7.5",
+       "3.1",
+       "56.25",
+       "23.25"
+      ],
+      [
+       "9.0",
+       "3.4",
+       "81.0",
+       "30.6"
+      ],
+      [
+       "10.0",
+       "3.7",
+       "100.0",
+       "37.0"
+      ],
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Calculating the Intercept (b)"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The luck: If you studied 0 hours, your theoretical starting GPA would be 0.62"
+     ]
+    }
+   ],
+   "image": "slides/012.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 13,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Lets check if this is approximating for an unknown x = 8 hours"
+     ]
+    }
+   ],
+   "image": "slides/013.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 14,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    }
+   ],
+   "image": "slides/014.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 15,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "The Error",
+      "How much does our math 'lie' compared to the real world?",
+      "Purple line is our ‘best-fit’ line. Some real data points are above and some below."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "We are interested in finding the error between our actual gpa",
+      "values and the one given by the best-fit line i.e. predicted gpa"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "This is called Residual"
+     ]
+    }
+   ],
+   "image": "slides/015.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 16,
+   "title": "Linear Regression: Residual",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Residual"
+     ]
+    }
+   ],
+   "image": "slides/016.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 17,
+   "title": "Linear Regression: Residual",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Residual"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Why do we calculate \"Error\"?",
+      "To Check Accuracy",
+      "Small residuals mean your line is a \"Grandmaster\" at predicting GPA. Large residuals mean other factors—like sleep or IQ—are likely missing from your model.",
+      "To Validate the \"Linear\" Assumption",
+      "Randomly scattered residuals mean your linear model is good. A U-shape or pattern suggests a straight line is the wrong tool and you need a curve instead.",
+      "The \"Least Squares\" Goal",
+      "We use this math to minimize the Sum of Squared Errors (SSE). Squaring prevents negative and positive errors from canceling out, ensuring the total error is at its absolute minimum."
+     ]
+    }
+   ],
+   "image": "slides/017.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 18,
+   "title": "Linear Regression: Residual",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Residual"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "Hours (x)",
+       "Actual GPA (y)",
+       "Predicted GPA (y^ )",
+       "Residual (y−y^ )",
+       "Squared Error (e2)"
+      ],
+      [
+       "4.5",
+       "2.0",
+       "2.025",
+       "-0.025",
+       "0.0006"
+      ],
+      [
+       "5.5",
+       "2.3",
+       "2.337",
+       "-0.037",
+       "0.0014"
+      ],
+      [
+       "7.5",
+       "3.1",
+       "2.961",
+       "+0.139",
+       "0.0193"
+      ],
+      [
+       "9.0",
+       "3.4",
+       "3.429",
+       "-0.029",
+       "0.0008"
+      ],
+      [
+       "10.0",
+       "3.7",
+       "3.741",
+       "-0.041",
+       "0.0017"
+      ],
+      [
+       "Sum",
+       "",
+       "",
+       "~0",
+       "0.0238 (SSE)"
+      ]
+     ]
+    }
+   ],
+   "image": "slides/018.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 19,
+   "title": "Linear Regression: Residual",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Residual"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "Hours (x)",
+       "Actual GPA (y)",
+       "Predicted GPA (y^ )",
+       "Residual (y−y^ )",
+       "Squared Error (e2)"
+      ],
+      [
+       "4.5",
+       "2.0",
+       "2.025",
+       "-0.025",
+       "0.0006"
+      ],
+      [
+       "5.5",
+       "2.3",
+       "2.337",
+       "-0.037",
+       "0.0014"
+      ],
+      [
+       "7.5",
+       "3.1",
+       "2.961",
+       "+0.139",
+       "0.0193"
+      ],
+      [
+       "9.0",
+       "3.4",
+       "3.429",
+       "-0.029",
+       "0.0008"
+      ],
+      [
+       "10.0",
+       "3.7",
+       "3.741",
+       "-0.041",
+       "0.0017"
+      ],
+      [
+       "Sum",
+       "",
+       "",
+       "~0",
+       "0.0238 (SSE)"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "A negative residual (like -0.025) means the line \"overestimated\" the student. They didn't do quite as well as the average trend predicted.",
+      "A positive residual (like +0.139) means the line \"underestimated\" the student. They over-performed for their study hours.",
+      "Notice that the sum of residuals is almost exactly zero. This is a rule of linear regression: the line of best fit perfectly balances out the over-estimates and under-estimates."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The Sum of Squared Errors (SSE) is 0.0238",
+      "this tells us that our \"GPA Predictor\" is extremely accurate for this specific set of data"
+     ]
+    }
+   ],
+   "image": "slides/019.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 20,
+   "title": "Linear Regression: Residual",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Residual"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Looking at Study hours vs Residuals we have the \"7.5 Hour\" as outlier",
+      "That student (GPA 3.1) performed significantly better than the trend expected. They might be an outlier that is pulling the \"shape\" of graph upward in the middle."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Since we only have 5 points, one \"over-performer\" (the 7.5-hour student) makes the whole graph look like it has a pattern. With 100 students, this \"hump\" might disappear into a random cloud."
+     ]
+    }
+   ],
+   "image": "slides/020.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 21,
+   "title": "Linear Regression: 100 data points",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: 100 data points"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "x (Hours)",
+       "y (GPA)",
+       "x2",
+       "xy"
+      ],
+      [
+       "5.7",
+       "2.4",
+       "32.49",
+       "13.68"
+      ],
+      [
+       "11.5",
+       "4",
+       "132.25",
+       "46"
+      ],
+      [
+       "9.3",
+       "3.5",
+       "86.49",
+       "32.55"
+      ],
+      [
+       "8",
+       "2.8",
+       "64",
+       "22.4"
+      ],
+      [
+       "...\n…\n…\n3.1",
+       "…\n…\n…\n1.7",
+       "…\n…\n…\n9.61",
+       "…\n…\n…\n5.27"
+      ],
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "CSV file can be found here"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Slope = m = 0.293583",
+      "Intercept = b = 0.724115"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Dataset of 100 data points: study hours and gpa columns"
+     ]
+    }
+   ],
+   "image": "slides/021.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 22,
+   "title": "Linear Regression: study hours, actual target, predicted target",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: study hours, actual target, predicted target"
+     ]
+    }
+   ],
+   "image": "slides/022.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 23,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Residuals vs Actual values"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Those two plots are exactly what a data scientist hopes to see after building a linear model."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "They act as a \"health check\" for your equation"
+     ]
+    }
+   ],
+   "image": "slides/023.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 24,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "The dots are scattered fairly evenly above and below the zero line across the entire range (from 2 to 12 hours).",
+      "This confirms Linearity. Since there is no \"U-shape\" or \"S-shape,\" a straight line is definitely the right tool for this data.",
+      "The \"spread\" of the dots (the vertical thickness of the cloud) stays roughly the same from left to right. This means your model is just as accurate at 3 hours as it is at 11 hours."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Study hours vs residual"
+     ]
+    }
+   ],
+   "image": "slides/024.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 25,
+   "title": "Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Cloud of dots, good sign",
+      "This tells us that your model doesn't have a \"bias\" toward low or high achievers.",
+      "You can easily spot the dots furthest from the zero line (the ones hitting +0.3 or -0.3).",
+      "These are your \"interesting\" students 🡪 the ones whose GPA is most different from what their study hours suggest."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "gpa vs residual"
+     ]
+    }
+   ],
+   "image": "slides/025.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 26,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "So we have computed several important things",
+      "- the residuals",
+      "- the sum of squares of the residuals",
+      "- the plots of the residuals vs actual values (study_hours, gpa)",
+      "But we are still missing answer to one basic question",
+      "How much of the variation in GPA is actually caused by study hours?"
+     ]
+    }
+   ],
+   "image": "slides/026.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 27,
+   "title": "",
+   "blocks": [],
+   "image": "slides/027.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 28,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "For the 5-point student data, SSE is 0.0238",
+      "For SStot we first find the mean of actual gpa. That is 1/n ∑(actual gpa) = 2.9"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "R2= 1 – 0.0238/2.1"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "R2 = 0.988"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The number 2.1 represents the Total Variation in data. It tells us how much \"wiggle room\" there is in the GPAs before we even try to explain them using study hours."
+     ]
+    }
+   ],
+   "image": "slides/028.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 29,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Concluding Remarks about R2"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The Total Variation (2.10)",
+      "This represents the \"unfiltered\" differences between students.",
+      "If you knew nothing about how much these students studied, you’d have a lot of uncertainty (this 2.10 worth of \"messiness\"). It's the baseline of how much GPAs naturally vary from the average of 2.9."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "2. The Residual Error (0.0238)",
+      "This is what's left over after you use your line. Out of that original 2.10 worth of variation, only 0.0238 remains un-explained.",
+      "It's a tiny number, which means the line is almost perfectly passing through your data points. It's the \"noise“ the tiny bit of GPA that doesn't come from study hours."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "3. The R2 (0.988)",
+      "This is the most important \"final say.\" It tells you that your line is 98.8% effective.98.8% of why one student has a 2.0 and another has a 3.7 is purely because of their study hours.",
+      "Only 1.2% of the difference is due to other things (sleep, IQ, luck)."
+     ]
+    }
+   ],
+   "image": "slides/029.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 30,
+   "title": "Linear Regression: Multiple Input features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Multiple Input features"
+     ]
+    }
+   ],
+   "image": "slides/030.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 31,
+   "title": "Linear Regression: Multiple input features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Lets say that final gpa of BS-CS 4th semester student of the AI course doesn’t depend only on the number of study_hours but also on other factors.",
+      "We will add two more features to our dataset the attendance percentage and the preReq_gpa in the pre-requisite course previously attained by the student.",
+      "Pre-requisite GPA is often the strongest predictor because it represents \"prior knowledge“",
+      "Attendance represents \"engagement.\" When combined with Study Hours, we get a very clear picture of student overall performance effect on target gpa."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression: Multiple input features"
+     ]
+    }
+   ],
+   "image": "slides/031.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 32,
+   "title": "Multi linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "For the sake of explanation and better understanding we deal here with Perfectly Monotonic data"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Multi linear Regression"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "study_hours",
+       "Attendance %",
+       "Pre-req GPA",
+       "Actual GPA"
+      ],
+      [
+       "X1",
+       "X2",
+       "X3",
+       "Y"
+      ],
+      [
+       "10",
+       "60",
+       "2.1",
+       "2.4"
+      ],
+      [
+       "15",
+       "75",
+       "2.5",
+       "2.9"
+      ],
+      [
+       "20",
+       "80",
+       "3",
+       "3.3"
+      ],
+      [
+       "25",
+       "90",
+       "3.4",
+       "3.7"
+      ],
+      [
+       "30",
+       "95",
+       "3.8",
+       "4"
+      ]
+     ]
+    }
+   ],
+   "image": "slides/032.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 33,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Equation for Multiple Linear regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "y = predicted output",
+      "x₁, x₂, ..., xₙ = input features",
+      "β₀ = intercept (bias)",
+      "β₁, β₂, ..., βₙ = coefficients (weights)",
+      "ε = error term or the random noise"
+     ]
+    }
+   ],
+   "image": "slides/033.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 34,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Equation for Multiple Linear regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "y = predicted GPA",
+      "x1 = study_hours",
+      "X2 = attendance %age",
+      "X3 = Pre-req course gpa",
+      "β0 = the intercept, the base line GPA when all other features are 0",
+      "β1 = the effect of an extra Study hour",
+      "β2 = the effect of 1% increase in attendance",
+      "β3 = the effect of 1.0 increase in pre-req GPA"
+     ]
+    }
+   ],
+   "image": "slides/034.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 35,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Equation for Multiple Linear regression"
+     ]
+    }
+   ],
+   "image": "slides/035.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 36,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Finding Coefficients"
+     ]
+    }
+   ],
+   "image": "slides/036.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 37,
+   "title": "",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Finding Coefficients"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "take the partial derivative of the SSE with respect to the coefficient we want to find β1 and set it to zero."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Using the product rule, we bring the exponent (2) to the front and multiply by the derivative of what's inside the parentheses with respect to β1 (which is –X1)"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Divide everything by -2 to clean it up:"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "🡪"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "move the X1 term to one side and all the coefficient terms to the other."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "🡪"
+     ]
+    }
+   ],
+   "image": "slides/037.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 38,
+   "title": "Multiple Linear Regression: Matix Normal Form",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multiple Linear Regression: Matix Normal Form"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "In matrix algebra, this becomes"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Taking the partial derivative w.r.t w and setting the total derivative (gradient to zero), we get the following",
+      "Normal Equation"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The Gram Matrix (ATA): A square matrix that captures how all",
+      "your features (X1, X2, X3) relate to each other.",
+      "The Moment Vector (AT Y): A vector that captures how each",
+      "feature relates to the target (Y)."
+     ]
+    }
+   ],
+   "image": "slides/038.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 39,
+   "title": "Multiple Linear Regression: Matix Normal Form",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multiple Linear Regression: Matix Normal Form"
+     ]
+    }
+   ],
+   "image": "slides/039.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 40,
+   "title": "Multiple Linear Regression: Computational Complexity",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multiple Linear Regression: Computational Complexity"
+     ]
+    }
+   ],
+   "image": "slides/040.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 41,
+   "title": "Multiple Linear Regression: Computational Complexity",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multiple Linear Regression: Computational Complexity"
+     ]
+    }
+   ],
+   "image": "slides/041.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 42,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/042.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 43,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/043.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 44,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The first column is a column of 1s. This allows the model to calculate the intercept"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The unknown coefficients we are solving for"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "This contains the actual current GPAs from your dataset"
+     ]
+    }
+   ],
+   "image": "slides/044.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 45,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/045.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 46,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/046.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 47,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "x"
+     ]
+    }
+   ],
+   "image": "slides/047.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 48,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "x"
+     ]
+    }
+   ],
+   "image": "slides/048.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 49,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "determinant is approximately 15509258.11"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "="
+     ]
+    }
+   ],
+   "image": "slides/049.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 50,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/050.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 51,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/051.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 52,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/052.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 53,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/053.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 54,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/054.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 55,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/055.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 56,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/056.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 57,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Drawing a trend line w.r.t y_pred"
+     ]
+    }
+   ],
+   "image": "slides/057.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 58,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Here we draw a trend line w.r.t y_predicted.",
+      "What is shown here:",
+      "The upward slope of the red dotted line",
+      "shows that more study hours generally lead to a higher GPA",
+      "This represents the coefficient (β1) for study hours in the multiple regression equation.",
+      "Points above the line: These students have a predicted GPA higher than what their study hours alone would suggest. This means your other features (like attendance or previous grades) are \"pulling\" their prediction upward.",
+      "Points below the line: These students are predicted to perform worse than their study hours suggest, likely due to poor scores in your other input variables."
+     ]
+    }
+   ],
+   "image": "slides/058.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 59,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/059.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 60,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    }
+   ],
+   "image": "slides/060.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 61,
+   "title": "Multi-variable Linear Regression: 10 data points, 03 features",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Multi-variable Linear Regression: 10 data points, 03 features"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Complete solution with visualization can be found here"
+     ]
+    }
+   ],
+   "image": "slides/061.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 62,
+   "title": "Linear Regression with Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression with Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/062.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 63,
+   "title": "Linear Regression with Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Linear Regression with Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/063.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 64,
+   "title": "Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/064.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 65,
+   "title": "Gradient Descent: Walking down the error hill",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Imagine you are standing on a foggy mountain (representing your high Error/SSE state).",
+      "You goal is to get to the bottom of the valley (Minimum Error).",
+      "You cannot see the bottom, neither you can reach to the bottom by just one long jump.",
+      "What you can feel, is the slope (the gradient) under your feet.",
+      "You take your next step when the slope is steep and downward (negative).",
+      "Only stupid would take the next step with a steep and upward slope.",
+      "You keep taking clever steps (steep but in the negative slope direction) until the ground feels flat. [Hurrey, stupid struggles but his struggle is moving him ever farther from reaching the ground/low error state.]",
+      "Direction matters to be considered a clever."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Gradient Descent: Walking down the error hill"
+     ]
+    }
+   ],
+   "image": "slides/065.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 66,
+   "title": "The Cost Function (SSE)",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "The Cost Function (SSE)"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/066.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 67,
+   "title": "Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/067.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 68,
+   "title": "Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "For every weight (like Study Hours, β1 ) we calculate the partial derivative"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "If the result is Positive: The slope is going up. We need to decrease the weight",
+      "If the result is Negative: The slope is going down. We need to increase the weight.",
+      "In both cases we need to set our direction (always opposite to the slope) and take a small step"
+     ]
+    }
+   ],
+   "image": "slides/068.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 69,
+   "title": "Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Positive slope🡪 decrease the weight",
+      "Negative slope 🡪 increase the weight",
+      "take a small step (based on the learning rate α, a small number typically, α = 0.01) so that we donot overstep the bottom"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "β 1new = β1old – α. Gradient"
+     ]
+    }
+   ],
+   "image": "slides/069.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 70,
+   "title": "Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Example. Lets consider a single instance (record) of our 3 feature dataset (study hours, attendance and prev-gpa) predicting one target gpa.",
+      "We are focusing here on single record and only on β1 the coefficient for study hours."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Gradient Descent"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "Study hours \nx1",
+       "Attendance\nx2",
+       "Prev-gpa\nx3",
+       "Actual gpa\ny"
+      ],
+      [
+       "10",
+       "95",
+       "3.2",
+       "3.5"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "β 1new = β1old – α. Gradient"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The negative ( - ) does the auto-trick"
+     ]
+    }
+   ],
+   "image": "slides/070.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 71,
+   "title": "Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "So far we have learned that each weight has its own \"responsibility\" when calculating the gradient:",
+      "To update β1 (Study Hours), you multiply the error by Study Hours.",
+      "To update β2 (Attendance), you multiply that same error by Attendance.",
+      "To update β3 (Prev. GPA), you multiply the error by Prev. GPA."
+     ]
+    }
+   ],
+   "image": "slides/071.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 72,
+   "title": "Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "How to get the final optimal weights (single value for each of β1, β2, …, βn) with lowest desired error?",
+      "The answer in three different ways."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent",
+      "Batch Gradient Descent",
+      "Mini-Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "When weights are represented by theta"
+     ]
+    }
+   ],
+   "image": "slides/072.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 73,
+   "title": "Stochastic Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "How to get the final optimal weights (single value for each of β1, β2, …, βn) with lowest desired error?"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "You look at Student 1 i.e. the first instance/record, calculate the error, and immediately update all your β weights.",
+      "Then you look at Student 2, the second instance/record and update them again.",
+      "The model \"zig-zags\" a lot because it reacts to every record individually."
+     ]
+    }
+   ],
+   "image": "slides/073.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 74,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "How to get the final optimal weights (single value for each of β1, β2, …, βn) with lowest desired error?"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "And similarly repeat the process for β2, β3, β4, … βk and β0 i.e. intercept"
+     ]
+    }
+   ],
+   "image": "slides/074.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 75,
+   "title": "Mini-batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Mini-batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "How to get the final optimal weights (single value for each of β1, β2, …, βn) with lowest desired error?"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Mini-Batch Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/075.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 76,
+   "title": "Gradient descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Gradient descent"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "Feature",
+       "Batch",
+       "SGD",
+       "Mini-Batch"
+      ],
+      [
+       "Accuracy",
+       "High",
+       "Low (Noisy)",
+       "Moderate/High"
+      ],
+      [
+       "Speed",
+       "Slow",
+       "Fast",
+       "Medium/Fast"
+      ],
+      [
+       "Memory Usage",
+       "High",
+       "Low",
+       "Moderate"
+      ],
+      [
+       "Convergence",
+       "Stable",
+       "Oscillates",
+       "Relatively Stable"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Comparison of Gradient Descent variants"
+     ]
+    }
+   ],
+   "image": "slides/076.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 77,
+   "title": "Stochastic Gradient Descent: Example",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Example"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Input features: x1: study hours, x2: Attendance , x3: previous gpa"
+     ]
+    },
+    {
+     "type": "table",
+     "content": [
+      [
+       "Oscillations Some of the coefficients are exploding. To avoid this data must be normalized"
+      ]
+     ]
+    }
+   ],
+   "image": "slides/077.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 78,
+   "title": "Stochastic Gradient Descent: Features’ Min-Max Scaling",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Features’ Min-Max Scaling"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Scaled Input features: x1=x1/max(x1),x2=x2/max(x2), x3=x3/max(x3)"
+     ]
+    }
+   ],
+   "image": "slides/078.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 79,
+   "title": "Stochastic Gradient Descent: Features’ Min-Max Scaling",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Features’ Min-Max Scaling"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Scaled Input features: x1=x1/max(x1),x2=x2/max(x2), x3=x3/max(x3)"
+     ]
+    }
+   ],
+   "image": "slides/079.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 80,
+   "title": "Stochastic Gradient Descent: Features’ Min-Max Scaling",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Features’ Min-Max Scaling"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "All co-efficients are initialized randomly (we reset them all to 0). The coefficients are updated with every record. One complete pass over all of the dataset (all rows) is called an epoch"
+     ]
+    }
+   ],
+   "image": "slides/080.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 81,
+   "title": "Stochastic Gradient Descent: Features’ Min-Max Scaling",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Features’ Min-Max Scaling"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "After every epoch, the learned coefficients are input to the next epoch. We also calculate the MSE after every epoch"
+     ]
+    }
+   ],
+   "image": "slides/081.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 82,
+   "title": "Stochastic Gradient Descent: Features’ Min-Max Scaling",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Features’ Min-Max Scaling"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The MSE of every epoch is compared with the MSE of the previous epoch, if the MSE of the current epoch is lower than the previous we continue with next pass over the data."
+     ]
+    }
+   ],
+   "image": "slides/082.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 83,
+   "title": "Stochastic Gradient Descent: Convergence",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Convergence"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Convergence as MSE happens to be increasing. (0.192 > 0.147).",
+      "Early stopping: We lock the features learned during the previous epoch i.e. Epoch 3 with MSE 0.147"
+     ]
+    }
+   ],
+   "image": "slides/083.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 84,
+   "title": "Stochastic Gradient Descent: Convergence and the final equation of Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Convergence and the final equation of Linear Regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Convergence as MSE happens to be increasing. (0.192 > 0.147).",
+      "Early stopping: We lock the features learned during the previous epoch i.e. Epoch 3 with MSE 0.147"
+     ]
+    }
+   ],
+   "image": "slides/084.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 85,
+   "title": "Stochastic Gradient Descent: Visualization",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Visualization"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Early stopping"
+     ]
+    }
+   ],
+   "image": "slides/085.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 86,
+   "title": "Stochastic Gradient Descent: Visualization",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Visualization"
+     ]
+    }
+   ],
+   "image": "slides/086.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 87,
+   "title": "Stochastic Gradient Descent: Visualization",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Visualization"
+     ]
+    }
+   ],
+   "image": "slides/087.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 88,
+   "title": "Stochastic Gradient Descent: Convergence and the final equation of Linear Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Stochastic Gradient Descent: Convergence and the final equation of Linear Regression"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Complete Excel Solution for Linear Regression with Stochastic Gradient Descent",
+      "can be found here."
+     ]
+    }
+   ],
+   "image": "slides/088.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 89,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Rather than nudging/updating the coefficient values after every row of the dataset. The coefficients are updated only after one complete pass. Here we take the average gradient for the update."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "I am going to show only few batches…."
+     ]
+    }
+   ],
+   "image": "slides/089.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 90,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/090.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 91,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/091.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 92,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Finding Avg Gradient"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "The weight update"
+     ]
+    }
+   ],
+   "image": "slides/092.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 93,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/093.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 94,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Learning rate 0.1"
+     ]
+    }
+   ],
+   "image": "slides/094.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 95,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Learning rate 0.1"
+     ]
+    }
+   ],
+   "image": "slides/095.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 96,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Learning rate 0.1"
+     ]
+    }
+   ],
+   "image": "slides/096.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 97,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Learning rate 0.1"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Learning rate 0.4"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "rate 0.6"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "rate 0.8"
+     ]
+    }
+   ],
+   "image": "slides/097.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 98,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Learning rate 0.1"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "rate 0.6"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "rate 0.8"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Learning rate 0.4"
+     ]
+    }
+   ],
+   "image": "slides/098.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 99,
+   "title": "Batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient Descent"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Learning rate 0.1 and 0.6"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Learning rate 0.4 and 0.8"
+     ]
+    }
+   ],
+   "image": "slides/099.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 100,
+   "title": "Batch Gradient descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "See complete excel here"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Batch Gradient descent"
+     ]
+    }
+   ],
+   "image": "slides/100.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 101,
+   "title": "3. Mini-batch Gradient Descent",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "We shuffle the dataset to ensue variety",
+      "Divide the data into batches (32 to 256 training samples per batch)",
+      "Efficient vectorized operations on GPU hardware accelerators",
+      "Start with random coefficient values and pass the first batch.",
+      "Compute the average gradient, and update the weights",
+      "The updated weights are passed on to the next mini-batch.",
+      "Each pass on the mini batch updates the weight until we reach the last mini-batch. This completes one epoch.",
+      "Transfer the updated weights to the first batch, and continue per batch updating of the weights by taking average gradients, until the MSE reaches the desired level."
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "3. Mini-batch Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/101.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 102,
+   "title": "In Mini-batch Gradient Descent, the weight update formula looks like this:",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "In Mini-batch Gradient Descent, the weight update formula looks like this:"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "3. Mini-batch Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/102.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 103,
+   "title": "Summary",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Summary"
+     ]
+    }
+   ],
+   "image": "slides/103.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 104,
+   "title": "Adagrad (Adaptive Gradient)",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "Adagrad (Adaptive Gradient)",
+      "RMSProp (Root Mean Square Propagation)",
+      "Adam (Adaptive Moment Estimation)"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Optimization of Gradient Descent"
+     ]
+    }
+   ],
+   "image": "slides/104.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 105,
+   "title": "",
+   "blocks": [],
+   "image": "slides/105.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 106,
+   "title": "The problem we are going to solve",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "The problem we are going to solve"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Neural Network Regression with TensorFlow"
+     ]
+    }
+   ],
+   "image": "slides/106.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 107,
+   "title": "One hot encoding",
+   "blocks": [
+    {
+     "type": "text",
+     "content": [
+      "One hot encoding"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "Look how the feature values are translated into numerical vectors.",
+      "bed rooms 🡪 Vector 1🡪 4 bedrooms 🡪 [0,0,0,1]",
+      "Washrooms 🡪 Vector 2 🡪 2 washrooms 🡪 [0,1,0,0]",
+      "Garage 🡪 Vector 3 🡪 2 garages 🡪 [0,1,0,0]"
+     ]
+    },
+    {
+     "type": "text",
+     "content": [
+      "https://medium.com/@michaeldelsole/what-is-one-hot-encoding-and-how-to-do-it-f0ae272f1179"
+     ]
+    }
+   ],
+   "image": "slides/107.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 108,
+   "title": "",
+   "blocks": [],
+   "image": "slides/108.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 109,
+   "title": "",
+   "blocks": [],
+   "image": "slides/109.webp",
+   "w": 1529,
+   "h": 825
+  },
+  {
+   "n": 110,
+   "title": "",
+   "blocks": [],
+   "image": "slides/110.webp",
+   "w": 1529,
+   "h": 825
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.author }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b10'/%3E%3Cpath d='M5 25 L27 8' stroke='%23ffb400' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='20' r='2.4' fill='%2338bdf8'/%3E%3Ccircle cx='16' cy='17' r='2.4' fill='%23f472b6'/%3E%3Ccircle cx='23' cy='10' r='2.4' fill='%234ade80'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+<script>try{var t=localStorage.getItem("lr-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
